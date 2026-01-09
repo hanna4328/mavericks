@@ -1,0 +1,358 @@
+/* --- 1. GLOBAL VARIABLES & RESET --- */
+:root {
+    --primary: #2563eb;       /* Academic Blue */
+    --primary-dark: #1d4ed8;
+    --secondary: #0f172a;     /* Dark Slate */
+    --light: #f8fafc;         /* Background White */
+    --text-gray: #64748b;
+    --glass: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Apple-style easing */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--secondary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- 2. NAVIGATION (Glassmorphism) --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.2rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass);
+    backdrop-filter: blur(12px); /* The "Frosted Glass" effect */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    transition: padding 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--secondary);
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.icon-btn {
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.icon-btn:hover { transform: scale(1.1); color: var(--primary); }
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.btn-login {
+    padding: 0.6rem 1.5rem;
+    border: 2px solid var(--secondary);
+    background: transparent;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-login:hover {
+    background: var(--secondary);
+    color: white;
+}
+
+/* --- 3. HERO SECTION --- */
+.hero {
+    min-height: 100vh;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 80px; /* Space for fixed navbar */
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: #dbeafe; /* Light Blue */
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+}
+
+.highlight { color: var(--primary); }
+
+.hero p {
+    color: var(--text-gray);
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-btns { display: flex; gap: 1rem; margin-bottom: 3rem; }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--secondary);
+    border: 1px solid #e2e8f0;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover { border-color: var(--secondary); }
+
+.trust-stats {
+    display: flex;
+    gap: 3rem;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
+}
+
+.stat strong { display: block; font-size: 1.5rem; font-weight: 800; }
+.stat span { color: var(--text-gray); font-size: 0.9rem; }
+
+/* --- 4. HERO VISUAL (Animation) --- */
+.hero-visual {
+    flex: 1;
+    height: 500px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-circle {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, #dbeafe 0%, transparent 70%);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+}
+
+.floating-card {
+    position: absolute;
+    background: white;
+    padding: 1rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 5;
+    animation: float 6s ease-in-out infinite;
+    min-width: 220px;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.icon-box.blue { background: var(--primary); }
+.icon-box.green { background: #10b981; }
+
+.card-top { top: 20%; right: 10%; animation-delay: 0s; }
+.card-bottom { bottom: 20%; left: 10%; animation-delay: 3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --- 5. PRODUCTS SECTION --- */
+.products-section { padding: 6rem 8%; }
+
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+.header-line { width: 60px; height: 4px; background: var(--primary); margin: 0 auto 1rem; border-radius: 2px; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+/* Product Card Design */
+.product-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    padding: 1.5rem;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -5px rgba(0,0,0,0.1);
+    border-color: #e2e8f0;
+}
+
+.card-image-placeholder {
+    height: 220px;
+    background: #f8fafc;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #cbd5e1;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-image-placeholder { transform: scale(1.05); }
+
+.card-category { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+.card-title { font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+.card-price { font-size: 1.25rem; font-weight: 800; }
+
+.btn-add {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-add:hover { background: var(--primary); transform: rotate(90deg); }
+
+.view-all-container { text-align: center; }
+
+/* --- 6. FOOTER --- */
+footer { background: white; padding: 4rem 8% 2rem; border-top: 1px solid #f1f5f9; }
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+.footer-col h3 span { color: var(--primary); }
+.footer-col h4 { font-size: 1rem; margin-bottom: 1.5rem; }
+.footer-col a { display: block; color: var(--text-gray); text-decoration: none; margin-bottom: 0.8rem; transition: 0.2s; }
+.footer-col a:hover { color: var(--primary); }
+
+.footer-bottom { text-align: center; color: #cbd5e1; font-size: 0.9rem; margin-top: 2rem; }
+
+/* --- 7. SCROLL ANIMATIONS --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

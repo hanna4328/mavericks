@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusVault | Premium Study Materials</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CAMPUS<span>VAULT</span></div>
+        
+        <ul class="nav-links">
+            <li><a href="#books">Textbooks</a></li>
+            <li><a href="#notes">Study Notes</a></li>
+            <li><a href="#past-papers">Past Papers</a></li>
+            <li><a href="#sell" style="color: var(--primary);">Sell Materials</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="icon-btn">
+                <i data-lucide="search"></i>
+            </div>
+            <div class="icon-btn cart-btn">
+                <i data-lucide="shopping-cart"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <button class="btn-login">Log In</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content reveal">
+            <span class="tag">Academic Year 2026</span>
+            <h1>
+                Elevate Your <br>
+                <span class="highlight">G.P.A. Today.</span>
+            </h1>
+            <p>
+                Access verified lecture notes, used textbooks, and exam prep materials from top-tier students and professors.
+            </p>
+            
+            <div class="hero-btns">
+                <button class="btn-primary">
+                    Shop Materials <i data-lucide="arrow-right" class="btn-icon"></i>
+                </button>
+                <button class="btn-secondary">View Demo</button>
+            </div>
+
+            <div class="trust-stats">
+                <div class="stat">
+                    <strong>15k+</strong>
+                    <span>Students</span>
+                </div>
+                <div class="stat">
+                    <strong>4.9/5</strong>
+                    <span>Rating</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle"></div>
+            <div class="floating-card card-top">
+                <div class="icon-box blue"><i data-lucide="sigma"></i></div>
+                <div>
+                    <strong>Calculus II</strong>
+                    <span>PDF • $12.00</span>
+                </div>
+            </div>
+            <div class="floating-card card-bottom">
+                <div class="icon-box green"><i data-lucide="file-check"></i></div>
+                <div>
+                    <strong>Exam Solved</strong>
+                    <span>Verified</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="books" class="products-section">
+        <div class="section-header reveal">
+            <h2>Trending Materials</h2>
+            <div class="header-line"></div>
+            <p>Top picks for Engineering and Medical streams.</p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            </div>
+
+        <div class="view-all-container">
+            <button class="btn-secondary">View All Categories</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>CAMPUS<span>VAULT</span></h3>
+                <p>Making education affordable and accessible for everyone.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#">Textbooks</a>
+                <a href="#">Notes</a>
+                <a href="#">Supplies</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Seller Guide</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CampusVault. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
